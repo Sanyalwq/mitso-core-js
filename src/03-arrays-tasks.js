@@ -534,16 +534,18 @@ function distinct(arr) {
  *   }
  */
 function group(array, keySelector, valueSelector) {
-  return array.reduce((map, item) => {
+  return array.reduce((result, item) => {
     const key = keySelector(item);
     const value = valueSelector(item);
-    const values = map.get(key);
-    if (values) {
-      values.push(value);
+    const groupValues = result.get(key);
+
+    if (groupValues) {
+      groupValues.push(value);
     } else {
-      map.set(key, [value]);
+      result.set(key, [value]);
     }
-    return map;
+
+    return result;
   }, new Map());
 }
 
