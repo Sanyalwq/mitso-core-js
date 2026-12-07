@@ -462,8 +462,10 @@ function sortCitiesArray(arr) {
  *           [0,0,0,0,1]]
  */
 function getIdentityMatrix(n) {
-  return Array.from({ length: n }, (_, row) => (
-    Array.from({ length: n }, (__, column) => (row === column ? 1 : 0))
+  return Array.from({ length: n }, (unusedRow, rowIndex) => (
+    Array.from({ length: n }, (unusedColumn, columnIndex) => (
+      rowIndex === columnIndex ? 1 : 0
+    ))
   ));
 }
 
