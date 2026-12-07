@@ -604,9 +604,11 @@ function getElementByIndexes(arr, indexes) {
  */
 function swapHeadAndTail(arr) {
   const half = Math.floor(arr.length / 2);
+
   const head = arr.slice(0, half);
   const middle = arr.slice(half, arr.length - half);
   const tail = arr.slice(arr.length - half);
+
   return tail.concat(middle, head);
 }
 
