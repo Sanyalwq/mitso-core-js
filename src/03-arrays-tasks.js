@@ -334,7 +334,10 @@ function sortDigitNamesByNumericOrder(arr) {
     'eight',
     'nine',
   ];
-  return arr.slice().sort((a, b) => digitNames.indexOf(a) - digitNames.indexOf(b));
+
+  return arr.slice().sort(
+    (first, second) => digitNames.indexOf(first) - digitNames.indexOf(second),
+  );
 }
 
 /**
