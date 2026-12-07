@@ -255,8 +255,14 @@ function reverseString(str) {
  *   87354 => 45378
  *   34143 => 34143
  */
-function reverseInteger(/* num */) {
-  throw new Error('Not implemented');
+function reverseInteger(num) {
+  const sign = num < 0 ? -1 : 1;
+  const reversed = Math.abs(num)
+    .toString()
+    .split('')
+    .reverse()
+    .join('');
+  return sign * Number(reversed);
 }
 
 /**
