@@ -72,14 +72,24 @@ function isLeapYear(date) {
  *    Date(2000,1,1,10,0,0),  Date(2000,1,1,15,20,10,453)   => "05:20:10.453"
  */
 function timeSpanToString(startDate, endDate) {
+  const millisecondsPerSecond = 1000;
+  const millisecondsPerMinute = 60 * millisecondsPerSecond;
+  const millisecondsPerHour = 60 * millisecondsPerMinute;
+
   const timeSpan = endDate.getTime() - startDate.getTime();
-  const hours = Math.floor(timeSpan / 3600000);
-  const minutes = Math.floor((timeSpan % 3600000) / 60000);
-  const seconds = Math.floor((timeSpan % 60000) / 1000);
-  const milliseconds = timeSpan % 1000;
+  const hours = Math.floor(timeSpan / millisecondsPerHour);
+  const minutes = Math.floor((timeSpan % millisecondsPerHour) / millisecondsPerMinute);
+  const seconds = Math.floor((timeSpan % millisecondsPerMinute) / millisecondsPerSecond);
+  const milliseconds = timeSpan % millisecondsPerSecond;
+
   const pad = (value, length) => String(value).padStart(length, '0');
 
-  return `${pad(hours, 2)}:${pad(minutes, 2)}:${pad(seconds, 2)}.${pad(milliseconds, 3)}`;
+  const formattedHours = pad(hours, 2);
+  const formattedMinutes = pad(minutes, 2);
+  const formattedSeconds = pad(seconds, 2);
+  const formattedMilliseconds = pad(milliseconds, 3);
+
+  return `${formattedHours}:${formattedMinutes}:${formattedSeconds}.${formattedMilliseconds}`;
 }
 
 /**
