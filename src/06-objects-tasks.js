@@ -108,33 +108,119 @@ function fromJSON(proto, json) {
  *  For more examples see unit tests.
  */
 
+const SELECTOR_ORDER = {
+  element: 0,
+  id: 1,
+  class: 2,
+  attr: 3,
+  pseudoClass: 4,
+  pseudoElement: 5,
+};
+
+const SELECTOR_PREFIX = {
+  element: '',
+  id: '#',
+  class: '.',
+  attr: '[',
+  pseudoClass: ':',
+  pseudoElement: '::',
+};
+
+const COMBINATORS = {
+  ' ': '   ',
+  '+': ' + ',
+  '~': ' ~ ',
+  '>': ' > ',
+};
+
+const DUPLICATE_PART_ERROR = 'Element, id and pseudo-element should not occur more then one time inside the selector';
+const ORDER_ERROR = 'Selector parts should be arranged in the following order: element, id, class, attribute, pseudo-class, pseudo-element';
+const UNIQUE_PARTS = ['element', 'id', 'pseudoElement'];
+
+class CssSelector {
+  constructor(parts, combined) {
+    this.parts = parts || [];
+    this.combined = typeof combined === 'string' ? combined : null;
+  }
+
+  element(value) {
+    return this.add('element', value);
+  }
+
+  id(value) {
+    return this.add('id', value);
+  }
+
+  class(value) {
+    return this.add('class', value);
+  }
+
+  attr(value) {
+    return this.add('attr', value);
+  }
+
+  pseudoClass(value) {
+    return this.add('pseudoClass', value);
+  }
+
+  pseudoElement(value) {
+    return this.add('pseudoElement', value);
+  }
+
+  add(type, value) {
+    if (UNIQUE_PARTS.includes(type) && this.parts.some((part) => part.type === type)) {
+      throw new Error(DUPLICATE_PART_ERROR);
+    }
+
+    const lastPart = this.parts[this.parts.length - 1];
+    const lastOrder = lastPart ? SELECTOR_ORDER[lastPart.type] : -1;
+
+    if (SELECTOR_ORDER[type] < lastOrder) {
+      throw new Error(ORDER_ERROR);
+    }
+
+    return new CssSelector(this.parts.concat({ type, value }));
+  }
+
+  stringify() {
+    if (this.combined !== null) {
+      return this.combined;
+    }
+
+    return this.parts
+      .map((part) => `${SELECTOR_PREFIX[part.type]}${part.value}${part.type === 'attr' ? ']' : ''}`)
+      .join('');
+  }
+}
+
 const cssSelectorBuilder = {
-  element(/* value */) {
-    throw new Error('Not implemented');
+  element(value) {
+    return new CssSelector().add('element', value);
   },
 
-  id(/* value */) {
-    throw new Error('Not implemented');
+  id(value) {
+    return new CssSelector().add('id', value);
   },
 
-  class(/* value */) {
-    throw new Error('Not implemented');
+  class(value) {
+    return new CssSelector().add('class', value);
   },
 
-  attr(/* value */) {
-    throw new Error('Not implemented');
+  attr(value) {
+    return new CssSelector().add('attr', value);
   },
 
-  pseudoClass(/* value */) {
-    throw new Error('Not implemented');
+  pseudoClass(value) {
+    return new CssSelector().add('pseudoClass', value);
   },
 
-  pseudoElement(/* value */) {
-    throw new Error('Not implemented');
+  pseudoElement(value) {
+    return new CssSelector().add('pseudoElement', value);
   },
 
-  combine(/* selector1, combinator, selector2 */) {
-    throw new Error('Not implemented');
+  combine(selector1, combinator, selector2) {
+    const combined = `${selector1.stringify()}${COMBINATORS[combinator]}${selector2.stringify()}`;
+    return new CssSelector([], combined);
   },
 };
 
