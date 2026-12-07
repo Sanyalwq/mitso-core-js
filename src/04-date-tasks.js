@@ -148,16 +148,19 @@ function getDay(day, isLeap) {
     'January', 'February', 'March', 'April', 'May', 'June',
     'July', 'August', 'September', 'October', 'November', 'December',
   ];
-  const monthDays = [31, isLeap ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
-  let rest = day;
-  let month = 0;
+  const daysInMonth = [
+    31, isLeap ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31,
+  ];
 
-  while (rest > monthDays[month]) {
-    rest -= monthDays[month];
-    month += 1;
+  let dayOfMonth = day;
+  let monthIndex = 0;
+
+  while (dayOfMonth > daysInMonth[monthIndex]) {
+    dayOfMonth -= daysInMonth[monthIndex];
+    monthIndex += 1;
   }
 
-  return `${monthNames[month]}, ${rest}`;
+  return `${monthNames[monthIndex]}, ${dayOfMonth}`;
 }
 
 module.exports = {
