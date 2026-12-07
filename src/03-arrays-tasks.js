@@ -287,7 +287,8 @@ function propagateItemsByPositionIndex(arr) {
  *   [ 10, 10, 10, 10 ] => [ 10, 10, 10 ]
  */
 function get3TopItems(arr) {
-  return arr.slice().sort((a, b) => b - a).slice(0, 3);
+  const sorted = arr.slice().sort((a, b) => b - a);
+  return sorted.slice(0, 3);
 }
 
 /**
