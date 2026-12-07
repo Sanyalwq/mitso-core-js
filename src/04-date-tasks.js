@@ -112,8 +112,10 @@ function angleBetweenClockHands(date) {
   const hours = date.getUTCHours() % 12;
   const minutes = date.getUTCMinutes();
   const seconds = date.getUTCSeconds();
-  const hourAngle = hours * 30 + minutes * 0.5 + seconds / 120;
-  const minuteAngle = minutes * 6 + seconds / 10;
+
+  const hourAngle = (hours + minutes / 60 + seconds / 3600) * 30;
+  const minuteAngle = (minutes + seconds / 60) * 6;
+
   let angle = Math.abs(hourAngle - minuteAngle);
 
   if (angle > 180) {
