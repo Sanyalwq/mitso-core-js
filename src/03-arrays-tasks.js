@@ -432,11 +432,14 @@ function toStringList(arr) {
  *    ]
  */
 function sortCitiesArray(arr) {
-  return arr.slice().sort((a, b) => {
-    if (a.country === b.country) {
-      return a.city.localeCompare(b.city);
+  return arr.slice().sort((first, second) => {
+    const countryComparison = first.country.localeCompare(second.country);
+
+    if (countryComparison !== 0) {
+      return countryComparison;
     }
-    return a.country.localeCompare(b.country);
+
+    return first.city.localeCompare(second.city);
   });
 }
 
