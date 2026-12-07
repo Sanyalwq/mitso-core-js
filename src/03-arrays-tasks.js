@@ -228,10 +228,12 @@ function toArrayOfSquares(arr) {
  *   [ 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 ] => [ 1, 3, 6, 10, 15, 21, 28, 36, 45, 55 ]
  */
 function getMovingSum(arr) {
-  return arr.reduce((acc, item) => {
-    const previous = acc.length > 0 ? acc[acc.length - 1] : 0;
-    return acc.concat(previous + item);
-  }, []);
+  let sum = 0;
+
+  return arr.map((item) => {
+    sum += item;
+    return sum;
+  });
 }
 
 /**
