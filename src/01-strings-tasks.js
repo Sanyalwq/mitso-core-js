@@ -198,8 +198,14 @@ function extractEmails(str) {
  *             '└──────────┘\n'
  *
  */
-function getRectangleString(/* width, height */) {
-  throw new Error('Not implemented');
+function getRectangleString(width, height) {
+  const innerWidth = width - 2;
+  const top = `┌${'─'.repeat(innerWidth)}┐`;
+  const middle = `│${' '.repeat(innerWidth)}│`;
+  const bottom = `└${'─'.repeat(innerWidth)}┘`;
+  const body = `${middle}\n`.repeat(height - 2);
+
+  return `${top}\n${body}${bottom}\n`;
 }
 
 /**
